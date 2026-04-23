@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estima — House Price Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">E</span>
+      <span class="brand-name">Estima</span>
+    </div>
+    <p class="brand-sub">King County<br>Real Estate Intelligence</p>
+
+    <nav class="steps">
+      <div class="step active" data-step="1">
+        <span class="step-num">01</span>
+        <span class="step-label">Structure</span>
+      </div>
+      <div class="step" data-step="2">
+        <span class="step-num">02</span>
+        <span class="step-label">Features</span>
+      </div>
+      <div class="step" data-step="3">
+        <span class="step-num">03</span>
+        <span class="step-label">Location</span>
+      </div>
+      <div class="step" data-step="4">
+        <span class="step-num">04</span>
+        <span class="step-label">History</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p>Model trained on<br><strong>21,613</strong> King County sales</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="top-bar">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <span class="progress-label" id="progress-label">Step 1 of 4</span>
+    </div>
+
+    <form id="prediction-form" novalidate>
+
+      <!-- STEP 1: Structure -->
+      <section class="step-panel active" data-panel="1">
+        <div class="panel-header">
+          <p class="panel-eyebrow">Step 01</p>
+          <h1 class="panel-title">House<br><em>Structure</em></h1>
+          <p class="panel-desc">Basic physical characteristics of the property.</p>
+        </div>
+
+        <div class="fields">
+          <div class="field-group">
+            <label>Bedrooms</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" data-target="bedrooms" data-dir="-1">−</button>
+              <input type="number" name="bedrooms" id="bedrooms" value="3" min="0" max="30" required readonly />
+              <button type="button" class="stepper-btn" data-target="bedrooms" data-dir="1">+</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Bathrooms</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" data-target="bathrooms" data-dir="-0.5">−</button>
+              <input type="number" name="bathrooms" id="bathrooms" value="2" step="0.5" min="0" max="20" required readonly />
+              <button type="button" class="stepper-btn" data-target="bathrooms" data-dir="0.5">+</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Floors</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" data-target="floors" data-dir="-0.5">−</button>
+              <input type="number" name="floors" id="floors" value="1" step="0.5" min="1" max="5" required readonly />
+              <button type="button" class="stepper-btn" data-target="floors" data-dir="0.5">+</button>
+            </div>
+          </div>
+
+          <div class="field-group wide">
+            <label>Living area <span class="unit">sqft</span></label>
+            <input type="number" name="sqft_living" placeholder="e.g. 1800" required />
+          </div>
+
+          <div class="field-group wide">
+            <label>Lot size <span class="unit">sqft</span></label>
+            <input type="number" name="sqft_lot" placeholder="e.g. 5000" required />
+          </div>
+
+          <div class="field-group wide">
+            <label>Above ground <span class="unit">sqft</span></label>
+            <input type="number" name="sqft_above" placeholder="e.g. 1800" required />
+          </div>
+
+          <div class="field-group wide">
+            <label>Basement <span class="unit">sqft</span></label>
+            <input type="number" name="sqft_basement" placeholder="e.g. 0" required />
+          </div>
+        </div>
+
+        <button type="button" class="btn-next" data-next="2">Continue <span class="arrow">→</span></button>
+      </section>
+
+      <!-- STEP 2: Quality features -->
+      <section class="step-panel" data-panel="2">
+        <div class="panel-header">
+          <p class="panel-eyebrow">Step 02</p>
+          <h1 class="panel-title">Quality &amp;<br><em>Features</em></h1>
+          <p class="panel-desc">Ratings that reflect the property's quality and appeal.</p>
+        </div>
+
+        <div class="fields">
+
+          <div class="field-group wide">
+            <label>Grade <span class="unit">1–13</span></label>
+            <div class="slider-wrap">
+              <input type="range" name="grade" id="grade-range" min="1" max="13" value="7" />
+              <div class="slider-labels">
+                <span>Poor</span>
+                <output for="grade-range" id="grade-out">7</output>
+                <span>Luxury</span>
+              </div>
+              <input type="hidden" name="grade" id="grade-hidden" value="7" />
+            </div>
+          </div>
+
+          <div class="field-group wide">
+            <label>Condition <span class="unit">1–5</span></label>
+            <div class="pill-group" data-name="condition">
+              <button type="button" class="pill" data-value="1">1</button>
+              <button type="button" class="pill" data-value="2">2</button>
+              <button type="button" class="pill active" data-value="3">3</button>
+              <button type="button" class="pill" data-value="4">4</button>
+              <button type="button" class="pill" data-value="5">5</button>
+            </div>
+            <input type="hidden" name="condition" value="3" />
+          </div>
+
+          <div class="field-group wide">
+            <label>View quality <span class="unit">0–4</span></label>
+            <div class="pill-group" data-name="view">
+              <button type="button" class="pill active" data-value="0">None</button>
+              <button type="button" class="pill" data-value="1">Fair</button>
+              <button type="button" class="pill" data-value="2">Average</button>
+              <button type="button" class="pill" data-value="3">Good</button>
+              <button type="button" class="pill" data-value="4">Excellent</button>
+            </div>
+            <input type="hidden" name="view" value="0" />
+          </div>
+
+          <div class="field-group wide">
+            <label>Waterfront</label>
+            <div class="toggle-wrap">
+              <label class="toggle">
+                <input type="checkbox" id="waterfront-toggle" />
+                <span class="toggle-track">
+                  <span class="toggle-thumb"></span>
+                </span>
+              </label>
+              <span class="toggle-label" id="waterfront-label">No waterfront</span>
+              <input type="hidden" name="waterfront" id="waterfront-hidden" value="0" />
+            </div>
+          </div>
+
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-back" data-prev="1">← Back</button>
+          <button type="button" class="btn-next" data-next="3">Continue <span class="arrow">→</span></button>
+        </div>
+      </section>
+
+      <!-- STEP 3: Location -->
+      <section class="step-panel" data-panel="3">
+        <div class="panel-header">
+          <p class="panel-eyebrow">Step 03</p>
+          <h1 class="panel-title">Location<br><em>Details</em></h1>
+          <p class="panel-desc">Geographic data and sale timing.</p>
+        </div>
+
+        <div class="fields">
+          <div class="field-group wide">
+            <label>Zipcode</label>
+            <input type="number" name="zipcode" placeholder="e.g. 98001" required />
+          </div>
+
+          <div class="field-group">
+            <label>Latitude</label>
+            <input type="number" step="0.0001" name="lat" placeholder="e.g. 47.5112" required />
+          </div>
+
+          <div class="field-group">
+            <label>Longitude</label>
+            <input type="number" step="0.0001" name="long" placeholder="e.g. -122.257" required />
+          </div>
+
+          <div class="field-group wide">
+            <label>Month sold <span class="unit">1–12</span></label>
+            <div class="month-grid">
+              <button type="button" class="month-btn active" data-value="1">Jan</button>
+              <button type="button" class="month-btn" data-value="2">Feb</button>
+              <button type="button" class="month-btn" data-value="3">Mar</button>
+              <button type="button" class="month-btn" data-value="4">Apr</button>
+              <button type="button" class="month-btn" data-value="5">May</button>
+              <button type="button" class="month-btn" data-value="6">Jun</button>
+              <button type="button" class="month-btn" data-value="7">Jul</button>
+              <button type="button" class="month-btn" data-value="8">Aug</button>
+              <button type="button" class="month-btn" data-value="9">Sep</button>
+              <button type="button" class="month-btn" data-value="10">Oct</button>
+              <button type="button" class="month-btn" data-value="11">Nov</button>
+              <button type="button" class="month-btn" data-value="12">Dec</button>
+            </div>
+            <input type="hidden" name="month_sold" id="month-hidden" value="1" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-back" data-prev="2">← Back</button>
+          <button type="button" class="btn-next" data-next="4">Continue <span class="arrow">→</span></button>
+        </div>
+      </section>
+
+      <!-- STEP 4: History -->
+      <section class="step-panel" data-panel="4">
+        <div class="panel-header">
+          <p class="panel-eyebrow">Step 04</p>
+          <h1 class="panel-title">Property<br><em>History</em></h1>
+          <p class="panel-desc">Age and renovation information.</p>
+        </div>
+
+        <div class="fields">
+
+          <div class="field-group wide">
+            <label>House age <span class="unit">years</span></label>
+            <input type="number" name="house_age" placeholder="e.g. 25" required />
+          </div>
+
+          <div class="field-group wide">
+            <label>Renovation status</label>
+            <div class="toggle-wrap">
+              <label class="toggle">
+                <input type="checkbox" id="renovated-toggle" />
+                <span class="toggle-track">
+                  <span class="toggle-thumb"></span>
+                </span>
+              </label>
+              <span class="toggle-label" id="renovated-label">Not renovated</span>
+              <input type="hidden" name="is_renovated" id="renovated-hidden" value="0" />
+            </div>
+          </div>
+
+          <div class="field-group wide" id="renovation-years-group" style="display:none">
+            <label>Years since renovation</label>
+            <input type="number" name="years_since_renovation" id="years-since-reno" placeholder="e.g. 10" />
+          </div>
+
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-back" data-prev="3">← Back</button>
+          <button type="submit" class="btn-submit">
+            <span class="btn-submit-text">Estimate Price</span>
+            <span class="btn-submit-icon">✦</span>
+          </button>
+        </div>
+      </section>
+
+    </form>
+
+    <!-- Result overlay -->
+    <div id="result" class="result hidden">
+      <div class="result-inner">
+        <p class="result-eyebrow">AI Valuation</p>
+        <div class="result-price" id="result-price">$0</div>
+        <p class="result-note">Estimated market value · King County, WA</p>
+        <button type="button" id="result-reset">Estimate another property →</button>
+      </div>
+    </div>
+
+    <!-- Error state -->
+    <div id="error-box" class="error-box hidden">
+      <span>⚠</span> Could not reach the prediction API. Make sure the server is running on port 8000.
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
